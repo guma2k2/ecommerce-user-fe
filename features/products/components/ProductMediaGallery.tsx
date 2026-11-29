@@ -10,6 +10,7 @@ import {
   Video as VideoIcon,
 } from 'lucide-react';
 import {
+  Button,
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -17,6 +18,7 @@ import {
   CarouselNext,
   type CarouselApi,
 } from '@/components/ui';
+import { cn } from '@/lib/utils';
 import { isMediaVideo, getMediaThumbnailUrl } from '../utils';
 import { ProductMediaDialog } from './ProductMediaDialog';
 import type { ProductMedia, ProductVariant } from '../types';
@@ -151,15 +153,18 @@ export function ProductMediaGallery({
 
               return (
                 <CarouselItem key={media.mediaId || media.url || idx} className="pl-2.5 basis-auto">
-                  <button
+                  <Button
                     type="button"
+                    variant="unstyled"
+                    size="unstyled"
                     onClick={() => handleThumbnailClick(idx)}
                     onMouseEnter={() => handleSelectThumbnail(idx)}
-                    className={`relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-lg border-2 bg-card transition-all duration-200 cursor-pointer focus-visible:outline-none ${
+                    className={cn(
+                      'relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-lg border-2 bg-card transition-all duration-200 cursor-pointer focus-visible:outline-none',
                       isSelected
                         ? 'border-primary shadow-2xs'
                         : 'border-border/60 hover:border-primary/50 opacity-75 hover:opacity-100'
-                    }`}
+                    )}
                   >
                     <div className="relative w-full h-full bg-muted/20">
                       {thumbUrl ? (
@@ -189,7 +194,7 @@ export function ProductMediaGallery({
                         </div>
                       )}
                     </div>
-                  </button>
+                  </Button>
                 </CarouselItem>
               );
             })}

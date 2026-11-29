@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { Search, X, Loader2 } from 'lucide-react';
 import { ROUTES } from '@/shared/constants';
-import { Button } from '@/components/ui';
+import { Button, Input } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { useProductSuggestions } from '../hooks';
 import { SearchSuggestionDropdown } from './SearchSuggestionDropdown';
@@ -57,25 +57,22 @@ export function SearchBar({
     };
   }, []);
 
-  const handleSubmit = useCallback(
-    (targetKeyword?: string) => {
-      const q = (targetKeyword ?? keyword).trim();
-      setIsOpen(false);
-      if (inputRef.current) {
-        inputRef.current.blur();
-      }
+  const handleSubmit = (targetKeyword?: string) => {
+    const q = (targetKeyword ?? keyword).trim();
+    setIsOpen(false);
+    if (inputRef.current) {
+      inputRef.current.blur();
+    }
 
-      if (onSearch) {
-        onSearch(q);
-      } else {
-        const url = q
-          ? `${ROUTES.SHOP.SEARCH}?keyword=${encodeURIComponent(q)}`
-          : ROUTES.SHOP.SEARCH;
-        router.push(url);
-      }
-    },
-    [keyword, onSearch, router]
-  );
+    if (onSearch) {
+      onSearch(q);
+    } else {
+      const url = q
+        ? `${ROUTES.SHOP.SEARCH}?keyword=${encodeURIComponent(q)}`
+        : ROUTES.SHOP.SEARCH;
+      router.push(url);
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!isOpen && e.key !== 'Enter') {
@@ -145,7 +142,7 @@ export function SearchBar({
           )}
         />
 
-        <input
+        <Input
           ref={inputRef}
           type="text"
           value={keyword}
@@ -162,7 +159,7 @@ export function SearchBar({
           }}
           onKeyDown={handleKeyDown}
           placeholder={resolvedPlaceholder}
-          className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+          className="flex-1 h-auto border-0 bg-transparent px-0 py-0 text-sm text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:border-transparent"
         />
 
         {/* Loading Spinner or Clear Button */}

@@ -10,8 +10,7 @@ interface ProductOptionPickerProps {
   options: ProductOption[];
   selectedOptions: Record<number, number>;
   onSelectOption: (productOptionId: number, valueId: number) => void;
-  getOptionStatus?: (productOptionId: number, valueId: number) => OptionValueStatus;
-  isAvailable?: (productOptionId: number, valueId: number) => boolean;
+  getOptionStatus: (productOptionId: number, valueId: number) => OptionValueStatus;
 }
 
 export function ProductOptionPicker({
@@ -19,11 +18,10 @@ export function ProductOptionPicker({
   selectedOptions,
   onSelectOption,
   getOptionStatus,
-  isAvailable,
 }: ProductOptionPickerProps) {
   const { t } = useTranslation('products');
 
-  if (!options || options.length === 0) return null;
+  if (options.length === 0) return null;
 
   return (
     <div className="space-y-3.5">
@@ -44,14 +42,7 @@ export function ProductOptionPicker({
 
             <div className="flex flex-wrap gap-2">
               {option.values.map((val) => {
-                const isSelected = selectedValueId === val.id;
-                const status: OptionValueStatus = getOptionStatus
-                  ? getOptionStatus(option.productOptionId, val.id)
-                  : isSelected
-                  ? 'selected'
-                  : (isAvailable?.(option.productOptionId, val.id) ?? true)
-                  ? 'available'
-                  : 'disabled';
+                const status = getOptionStatus(option.productOptionId, val.id);
 
                 const isDisabled = status === 'disabled';
 

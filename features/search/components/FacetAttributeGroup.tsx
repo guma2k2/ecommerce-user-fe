@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Check } from 'lucide-react';
-import { Button, Checkbox } from '@/components/ui';
+import { Button, Checkbox, Label } from '@/components/ui';
 import { getSwatchColor } from '../utils';
 import type { FacetAttribute } from '../types';
 
@@ -76,9 +76,9 @@ export function FacetAttributeGroup({
           {attribute.values.map((item) => {
             const isChecked = selectedValues.includes(item.value);
             return (
-              <label
+              <Label
                 key={item.value}
-                className="flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-lg text-sm hover:bg-muted/60 transition-colors cursor-pointer select-none group"
+                className="flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-lg text-sm font-normal hover:bg-muted/60 transition-colors cursor-pointer select-none group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Checkbox
@@ -100,7 +100,7 @@ export function FacetAttributeGroup({
                 <span className="shrink-0 text-xs text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-md font-mono tabular-nums">
                   {item.count}
                 </span>
-              </label>
+              </Label>
             );
           })}
         </div>

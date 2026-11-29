@@ -1,15 +1,9 @@
 import { formatCurrency } from '@/shared/utils';
 
-/**
- * Format attribute filter string: "<attribute_id>:<value1,value2>"
- */
 export function formatAttributeParam(attributeId: number, values: string[]): string {
   return `${attributeId}:${values.join(',')}`;
 }
 
-/**
- * Parse attribute filter string: "1:Black,Blue" -> { attributeId: 1, values: ["Black", "Blue"] }
- */
 export function parseAttributeParam(
   attrStr: string
 ): { attributeId: number; values: string[] } | null {
@@ -28,12 +22,9 @@ export function parseAttributeParam(
   return { attributeId, values };
 }
 
-/**
- * Parse array of attribute strings into a Map<attributeId, values[]>
- */
 export function parseAttributesList(attrStrings?: string[]): Map<number, string[]> {
   const map = new Map<number, string[]>();
-  if (!attrStrings || !Array.isArray(attrStrings)) return map;
+  if (!attrStrings) return map;
 
   for (const item of attrStrings) {
     const parsed = parseAttributeParam(item);
@@ -45,9 +36,6 @@ export function parseAttributesList(attrStrings?: string[]): Map<number, string[
   return map;
 }
 
-/**
- * Serialize Map<attributeId, values[]> back to array of strings
- */
 export function serializeAttributesMap(map: Map<number, string[]>): string[] {
   const result: string[] = [];
   for (const [attributeId, values] of map.entries()) {
@@ -58,17 +46,11 @@ export function serializeAttributesMap(map: Map<number, string[]>): string[] {
   return result;
 }
 
-/**
- * Format price using USD currency format
- */
 export function formatPriceValue(price: number | null | undefined): string {
   if (price === null || price === undefined || isNaN(price)) return '—';
   return formatCurrency(price);
 }
 
-/**
- * Format price range display (e.g. "$1,299.00 - $1,899.00" or "$1,299.00")
- */
 export function formatPriceRange(
   minPrice: number | null | undefined,
   maxPrice: number | null | undefined

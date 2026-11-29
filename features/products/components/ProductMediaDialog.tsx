@@ -16,6 +16,7 @@ import {
   DialogDescription,
   Button,
 } from '@/components/ui';
+import { cn } from '@/lib/utils';
 import { isMediaVideo, getMediaThumbnailUrl } from '../utils';
 import type { ProductMedia } from '../types';
 
@@ -68,7 +69,7 @@ export function ProductMediaDialog({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, handlePrev, handleNext]);
 
-  if (!medias || medias.length === 0) return null;
+  if (medias.length === 0) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -167,15 +168,18 @@ export function ProductMediaDialog({
                   const thumbSrc = getMediaThumbnailUrl(media);
 
                   return (
-                    <button
+                    <Button
                       key={media.mediaId || media.url || idx}
                       type="button"
+                      variant="unstyled"
+                      size="unstyled"
                       onClick={() => onSelectIndex(idx)}
-                      className={`relative aspect-square rounded-lg overflow-hidden border-2 bg-muted/20 transition-all duration-200 cursor-pointer focus-visible:outline-none ${
+                      className={cn(
+                        'relative aspect-square rounded-lg overflow-hidden border-2 bg-muted/20 transition-all duration-200 cursor-pointer focus-visible:outline-none',
                         isCurrent
                           ? 'border-primary shadow-2xs'
                           : 'border-border/60 hover:border-primary/60 opacity-80 hover:opacity-100'
-                      }`}
+                      )}
                     >
                       {thumbSrc ? (
                         <Image
@@ -203,7 +207,7 @@ export function ProductMediaDialog({
                           </div>
                         </div>
                       )}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

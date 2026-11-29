@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { OrderDetailContainer } from '@/features/orders';
 import {
   PayOrderButton,

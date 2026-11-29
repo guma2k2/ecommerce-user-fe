@@ -11,6 +11,7 @@ import {
   DialogDescription,
   Button,
   Input,
+  Label,
   Textarea,
   Alert,
   AlertDescription,
@@ -141,9 +142,9 @@ export function RefundPaymentDialog({
           <form onSubmit={handleRefundSubmit} className="space-y-4 pt-1">
             <div className="space-y-1.5">
               <div className="flex justify-between items-center text-xs">
-                <label htmlFor="refund-amount" className="font-medium text-foreground">
+                <Label htmlFor="refund-amount" className="text-xs font-medium text-foreground">
                   {t('refund.amountLabel', { currency })}
-                </label>
+                </Label>
                 <span className="text-muted-foreground text-[11px]">
                   {t('refund.maxNotice', { amount: formatCurrency(maxAmount, currency, locale) })}
                 </span>
@@ -162,9 +163,9 @@ export function RefundPaymentDialog({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="refund-reason" className="text-xs font-medium text-foreground">
+              <Label htmlFor="refund-reason" className="text-xs font-medium text-foreground">
                 {t('refund.reasonLabel')}
-              </label>
+              </Label>
               <Textarea
                 id="refund-reason"
                 value={reason}
