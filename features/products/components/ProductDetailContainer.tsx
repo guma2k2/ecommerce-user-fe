@@ -34,7 +34,6 @@ export function ProductDetailContainer({ slug }: ProductDetailContainerProps) {
     selectedVariant,
     selectOptionValue,
     getOptionStatus,
-    isOptionValueAvailable,
   } = useVariantSelection(product);
 
   if (isLoading) {
@@ -119,7 +118,6 @@ export function ProductDetailContainer({ slug }: ProductDetailContainerProps) {
           selectedOptions={selectedOptions}
           onSelectOption={selectOptionValue}
           getOptionStatus={getOptionStatus}
-          isAvailable={isOptionValueAvailable}
         />
       </div>
 

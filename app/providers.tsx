@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { env } from '@/shared/constants';
 import { useAuthStore } from '@/shared/stores';
 import { I18nProvider } from '@/shared/locales';
 
@@ -33,7 +34,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <AuthInitializer>{children}</AuthInitializer>
-        {process.env.NODE_ENV === 'development' && (
+        {env.isDev && (
           <ReactQueryDevtools initialIsOpen={false} />
         )}
       </I18nProvider>

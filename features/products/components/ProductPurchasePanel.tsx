@@ -27,9 +27,7 @@ interface ProductPurchasePanelProps {
   activeVariant: ProductVariant | null;
   selectedOptions: Record<number, number>;
   onSelectOption: (productOptionId: number, valueId: number) => void;
-  getOptionStatus?: (productOptionId: number, valueId: number) => OptionValueStatus;
-  isAvailable?: (productOptionId: number, valueId: number) => boolean;
-  onAddToCart?: (variant: ProductVariant, quantity: number) => void;
+  getOptionStatus: (productOptionId: number, valueId: number) => OptionValueStatus;
 }
 
 export function ProductPurchasePanel({
@@ -38,8 +36,6 @@ export function ProductPurchasePanel({
   selectedOptions,
   onSelectOption,
   getOptionStatus,
-  isAvailable,
-  onAddToCart,
 }: ProductPurchasePanelProps) {
   const { t } = useTranslation('products');
   const router = useRouter();
@@ -92,11 +88,6 @@ export function ProductPurchasePanel({
 
   const handleAddToCart = () => {
     if (!activeVariant || isActionDisabled || isPending) return;
-
-    if (onAddToCart) {
-      onAddToCart(activeVariant, quantity);
-      return;
-    }
 
     if (!isAuthenticated) {
       router.push(`${ROUTES.AUTH.LOGIN}?returnUrl=${encodeURIComponent(pathname)}`);
@@ -164,7 +155,6 @@ export function ProductPurchasePanel({
 
   return (
     <div className="flex flex-col space-y-4">
-      {/* Brand & Category badges */}
       <div className="flex items-center gap-2">
         {product.brand?.name && (
           <Badge variant="secondary" className="font-semibold text-micro uppercase tracking-wider">
@@ -178,7 +168,6 @@ export function ProductPurchasePanel({
         )}
       </div>
 
-      {/* Product Title */}
       <div className="space-y-1">
         <h1 className="text-lg sm:text-xl font-bold text-foreground leading-snug">
           {product.name}
@@ -204,7 +193,6 @@ export function ProductPurchasePanel({
         </div>
       </div>
 
-      {/* Pricing & Stock Status */}
       <div className="p-3 sm:p-3.5 rounded-xl bg-muted/30 border border-border/60 flex items-center justify-between">
         <div className="space-y-0.5">
           <div className="flex items-baseline gap-2">
@@ -245,16 +233,13 @@ export function ProductPurchasePanel({
         </div>
       </div>
 
-      {/* Option Selectors (Color, RAM, Storage, etc.) */}
       <ProductOptionPicker
         options={product.options}
         selectedOptions={selectedOptions}
         onSelectOption={handleOptionSelect}
         getOptionStatus={getOptionStatus}
-        isAvailable={isAvailable}
       />
 
-      {/* Unavailable combination alert */}
       {isUnavailable && (
         <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-400 flex items-center gap-2">
           <AlertCircle className="size-3.5 shrink-0" />
@@ -262,7 +247,6 @@ export function ProductPurchasePanel({
         </div>
       )}
 
-      {/* Quantity & CTA Action Buttons */}
       <div className="space-y-3 pt-1">
         <div className="flex items-center gap-3 flex-wrap">
           <span className="text-xs sm:text-sm font-semibold text-foreground">{t('detail.quantity')}</span>
@@ -290,7 +274,6 @@ export function ProductPurchasePanel({
             </Button>
           </div>
 
-          {/* Show remaining quantity of chosen variant */}
           {activeVariant && (
             <span
               className={cn(
@@ -349,7 +332,6 @@ export function ProductPurchasePanel({
           </Button>
         </div>
 
-        {/* Success Alert */}
         {successMessage && (
           <Alert variant="success" className="animate-in fade-in slide-in-from-top-1 duration-200 py-2">
             <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
@@ -357,7 +339,6 @@ export function ProductPurchasePanel({
           </Alert>
         )}
 
-        {/* Error Alert */}
         {errorMessage && (
           <Alert variant="destructive" className="animate-in fade-in slide-in-from-top-1 duration-200 py-2">
             <AlertCircle className="size-4" />
@@ -366,7 +347,6 @@ export function ProductPurchasePanel({
         )}
       </div>
 
-      {/* Value Proposition & Guarantees */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-border/60 text-micro sm:text-xs text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="size-3.5 text-primary shrink-0" />

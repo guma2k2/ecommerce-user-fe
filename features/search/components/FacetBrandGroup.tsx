@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
-import { Checkbox } from '@/components/ui';
+import { Checkbox, Input, Label } from '@/components/ui';
 import type { FacetBrand } from '../types';
 
 interface FacetBrandGroupProps {
@@ -20,13 +20,11 @@ export function FacetBrandGroup({
   const { t } = useTranslation('products');
   const [filterText, setFilterText] = useState('');
 
-  const filteredBrands = useMemo(() => {
-    if (!filterText.trim()) return brands;
-    const lower = filterText.toLowerCase();
-    return brands.filter((b) => b.name.toLowerCase().includes(lower));
-  }, [brands, filterText]);
+  const filteredBrands = filterText.trim()
+    ? brands.filter((b) => b.name.toLowerCase().includes(filterText.toLowerCase()))
+    : brands;
 
-  if (!brands || brands.length === 0) return null;
+  if (brands.length === 0) return null;
 
   return (
     <div className="space-y-3">
@@ -34,12 +32,12 @@ export function FacetBrandGroup({
       {brands.length > 6 && (
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-          <input
+          <Input
             type="text"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
             placeholder={t('search.filters.searchBrands')}
-            className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-border/70 bg-muted/30 placeholder:text-muted-foreground/60 focus:bg-background focus:border-primary focus:outline-none transition-colors"
+            className="h-8 pl-8 pr-3 text-xs md:text-xs rounded-lg border-border/70 bg-muted/30 placeholder:text-muted-foreground/60 shadow-none focus-visible:bg-background focus-visible:border-primary focus-visible:ring-0 transition-colors"
           />
         </div>
       )}
@@ -50,9 +48,9 @@ export function FacetBrandGroup({
           filteredBrands.map((brand) => {
             const isChecked = selectedBrandIds.includes(brand.id);
             return (
-              <label
+              <Label
                 key={brand.id}
-                className="flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-lg text-sm hover:bg-muted/60 transition-colors cursor-pointer select-none group"
+                className="flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-lg text-sm font-normal hover:bg-muted/60 transition-colors cursor-pointer select-none group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Checkbox
@@ -72,7 +70,7 @@ export function FacetBrandGroup({
                 <span className="shrink-0 text-xs text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-md font-mono tabular-nums">
                   {brand.count}
                 </span>
-              </label>
+              </Label>
             );
           })
         ) : (

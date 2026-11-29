@@ -3,6 +3,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpDown } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui';
 import type { SearchSortOption } from '../types';
 
 interface SearchSortSelectProps {
@@ -21,22 +28,24 @@ export function SearchSortSelect({ value, onChange }: SearchSortSelectProps) {
   ];
 
   return (
-    <div className="relative inline-flex items-center">
-      <ArrowUpDown className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value as SearchSortOption)}
-        className="h-9 pl-8 pr-7 text-xs sm:text-sm font-medium rounded-xl border border-border/80 bg-background text-foreground shadow-xs hover:border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer appearance-none"
-      >
+    <Select
+      items={sortOptions}
+      value={value}
+      onValueChange={(val) => {
+        if (val) onChange(val as SearchSortOption);
+      }}
+    >
+      <SelectTrigger className="h-9 gap-2 px-3 text-xs sm:text-sm font-medium rounded-xl border-border/80 bg-background text-foreground shadow-xs hover:border-border cursor-pointer">
+        <ArrowUpDown className="size-3.5 text-muted-foreground shrink-0" />
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="end">
         {sortOptions.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+          <SelectItem key={opt.value} value={opt.value}>
             {opt.label}
-          </option>
+          </SelectItem>
         ))}
-      </select>
-      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none text-micro">
-        ▼
-      </span>
-    </div>
+      </SelectContent>
+    </Select>
   );
 }

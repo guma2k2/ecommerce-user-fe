@@ -10,10 +10,6 @@ import type {
 } from '../types';
 
 export const paymentService = {
-  /**
-   * Initiates a payment checkout session for an order
-   * Endpoint: POST /api/v1/payments/checkout-session
-   */
   createCheckoutSession: async (
     payload: CheckoutSessionRequest,
     idempotencyKey?: string
@@ -32,10 +28,6 @@ export const paymentService = {
     return response.data.data;
   },
 
-  /**
-   * Retrieves payment details by payment ID
-   * Endpoint: GET /api/v1/payments/{paymentId}
-   */
   getPaymentDetail: async (paymentId: string): Promise<PaymentDetail> => {
     const response = await httpRequest.get<ApiResponse<PaymentDetail>>(
       `/payments/${encodeURIComponent(paymentId)}`
@@ -43,19 +35,11 @@ export const paymentService = {
     return response.data.data;
   },
 
-  /**
-   * Retrieves the list of payments belonging to the authenticated customer
-   * Endpoint: GET /api/v1/payments
-   */
   getPayments: async (): Promise<PaymentDetail[]> => {
     const response = await httpRequest.get<ApiResponse<PaymentDetail[]>>('/payments');
     return response.data.data;
   },
 
-  /**
-   * Retrieves audit ledger transaction entries for a payment
-   * Endpoint: GET /api/v1/payments/{paymentId}/ledger
-   */
   getPaymentLedger: async (paymentId: string): Promise<PaymentLedgerEntry[]> => {
     const response = await httpRequest.get<ApiResponse<PaymentLedgerEntry[]>>(
       `/payments/${encodeURIComponent(paymentId)}/ledger`
@@ -63,10 +47,6 @@ export const paymentService = {
     return response.data.data;
   },
 
-  /**
-   * Requests a full or partial refund for a completed payment
-   * Endpoint: POST /api/v1/payments/{paymentId}/refund
-   */
   requestRefund: async (
     paymentId: string,
     payload: RefundPaymentRequest,

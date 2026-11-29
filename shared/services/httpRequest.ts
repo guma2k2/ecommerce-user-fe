@@ -1,16 +1,11 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/shared/stores/authStore';
-import { STORAGE_KEYS } from '@/shared/constants';
+import { env, STORAGE_KEYS } from '@/shared/constants';
 import { keysToCamelCase, keysToSnakeCase } from '@/shared/utils/appUtils';
 import type { ApiResponse } from '@/shared/types/api';
 
-const BASE_URL =
-  typeof window === 'undefined'
-    ? process.env.INTERNAL_API_URL || process.env.BACKEND_API_URL || 'http://localhost:8080/api/v1'
-    : process.env.NEXT_PUBLIC_API_URL || '';
-
 export const httpRequest = axios.create({
-  baseURL: BASE_URL,
+  baseURL: env.apiUrl,
   withCredentials: true,
   timeout: 30000,
   headers: {
@@ -63,14 +58,6 @@ httpRequest.interceptors.request.use(
       config.params = keysToSnakeCase(config.params);
     }
 
-    // Ensure absolute URL during server-side execution (SSR prefetching)
-    if (typeof window === 'undefined' && (!config.baseURL || !config.baseURL.startsWith('http'))) {
-      config.baseURL =
-        process.env.INTERNAL_API_URL ||
-        process.env.BACKEND_API_URL ||
-        'http://localhost:8080/api/v1';
-    }
-
     return config;
   },
   (error) => Promise.reject(error)
@@ -99,12 +86,10 @@ const handleRefreshAndRetry = async (
   if (isRefreshing) {
     return new Promise<string>((resolve, reject) => {
       failedQueue.push({ resolve, reject });
-    })
-      .then((token) => {
-        originalRequest.headers.Authorization = `Bearer ${token}`;
-        return httpRequest(originalRequest);
-      })
-      .catch((err) => Promise.reject(err));
+    }).then((token) => {
+      originalRequest.headers.Authorization = `Bearer ${token}`;
+      return httpRequest(originalRequest);
+    });
   }
 
   originalRequest._retry = true;
@@ -112,7 +97,7 @@ const handleRefreshAndRetry = async (
 
   try {
     const refreshResponse = await axios.post<ApiResponse<{ accessToken?: string } | string>>(
-      `${BASE_URL}/auth/public/refresh`,
+      `${env.apiUrl}/auth/public/refresh`,
       {},
       { withCredentials: true }
     );
